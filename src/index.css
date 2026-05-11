@@ -1,0 +1,32 @@
+/* Шрифты подключаются в index.html, чтобы сбой CDN не блокировал весь файл */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #1b1816;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  max-width: none;
+  width: auto;
+  margin: 0;
+  border: none;
+  min-height: 100svh;
+  display: block;
+  text-align: initial;
+}

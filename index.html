@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#9c3829" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="description" content="Учебная газета для чтения на английском с русскими подсказками." />
+    <title>The Study Herald — учебный журнал</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Пока не подтянулся JS: не «белый экран», а понятный фон и подсказка */
+      html,
+      body {
+        margin: 0;
+        background: #1b1816;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <p
+        style="
+          margin: 0;
+          padding: 1.25rem 1.5rem;
+          max-width: 40rem;
+          font: 0.95rem/1.55 system-ui, sans-serif;
+          color: #efe9dd;
+        "
+      >
+        Загрузка… Сейчас это режим разработки: нужен
+        <code style="color: #fff">npm run dev</code>
+        и адрес из терминала (часто
+        <code style="color: #fff">http://localhost:5173/</code>
+        ). Если вы уже сделали
+        <code style="color: #fff">npm run build</code>,
+        открывайте готовый файл
+        <code style="color: #fff">dist/index.html</code>
+        двойным щелчком — приложение встроено в один HTML. Дополнительно можно
+        <code style="color: #fff">npm run preview</code>
+        Главная после загрузки откроется автоматически. Прямая ссылка на первый
+        выпуск (в одном файле):
+        <code style="color: #fff">…/dist/index.html#/issue/venice-biennale-2026</code>
+      </p>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

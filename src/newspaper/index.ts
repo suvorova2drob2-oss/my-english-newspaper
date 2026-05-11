@@ -1,0 +1,1 @@
+export { NewspaperIssue } from './NewspaperIssue'

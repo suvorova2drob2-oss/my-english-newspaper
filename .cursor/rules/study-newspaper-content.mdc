@@ -1,0 +1,63 @@
+---
+description: The Study Herald — как добавлять статьи, уровни и словарь без «простыней» кода
+alwaysApply: true
+---
+
+# The Study Herald — контент и структура
+
+При добавлении **нового материала** (сюжета) следуй модульному шаблону; не смешивай всё в одном файле.
+
+## Слои
+
+| Что | Где |
+|-----|-----|
+| Тело выпуска (`Issue`): заголовки, лиды, массив `body` из сегментов и кликабельных `phrase` | `src/content/` — файл на уровень, имя темы-first: например `veniceBiennaleDemo.ts`, `…Intermediate.ts`, `…Elementary.ts` |
+| Словари для боковой панели — **отдельный файл на уровень**, лексика строго под сложность текста | рядом, например `veniceLexiconIntermediate.ts`, `veniceLexiconElementary.ts`, `veniceKeyLexicon.ts` для Elite |
+| Карточка главной, slug, тема (`topicId`), `readingVariantGroup`, `pinnedToCover` | `src/content/stories/<story-id>/catalogEntries.ts` — массив `CatalogEntry` |
+| Склейка всех сюжетов в оглавление | `src/content/issuesCatalog.ts` — только `ISSUES_CATALOG = [ ...spread ]` и хелперы |
+| Общая форма строки каталога | `src/content/catalog/types.ts` — тип `CatalogEntry` |
+| Подписи уровней (Elementary / Intermediate / Elite и RU-бейджи) | `src/content/readingLevels.ts`; порядок «проще → сложнее» — `READING_LEVEL_ORDER` в том же файле |
+| Интерфейс RU-без переопределения в коде | `src/strings/uiRu.ts` |
+| Подсчёт «какие части экзамена активны» по телу + каталогу | `src/lib/cpeExamPack.ts` — `getCpeExamPackMeta` (использует `NewspaperIssue`) |
+
+## Один материал в трёх уровнях
+
+- Общее поле **`readingVariantGroup`** (одна строка, например `venice-biennale-2026`).
+- По одному выпуску на уровень: `levelId: 'elementary' | 'intermediate' | 'elite'`.
+- Slug’и должны быть **стабильными** для ссылок `/#/issue/...`.
+
+## Russian summary (Elementary)
+
+- Поле `issue.russianSummary` — блок под английским текстом (`RussianSummaryBlock`).
+- Не дублируй длинные тексты UI в JSX — они в данных `Issue`.
+
+## Стиль кода данных
+
+- **Тип выпуска** — `Issue` из `src/types/issue.ts`; сегмент абзаца: `Segment[]`.
+- Избегай эм-dash в литеральных строках TS при странных сборках — при необходимости `\u2014`.
+- Глосс `phrase.ru` короткий; при необходимости `phrase.note`.
+
+## Единый движок и дизайн
+
+Компоненты `src/newspaper/*` одинаковы для всех материалов. Новая статья = **новые данные** (`Issue`, `CatalogEntry`, опционально `cpeExamPart5/6/7`). Повторное «объяснение» механики не нужно: копируй структуру папки `src/content/stories/venice-biennale-2026/` и см. **`src/content/stories/README.md`**.
+
+## Новый сюжет (чеклист)
+
+1. Добавь папку `src/content/stories/<story-id>/` и файл **`catalogEntries.ts`** с экспортом `…CatalogEntries: CatalogEntry[]`.
+2. Создай 1–3 файла статей (+ при необходимости `russianSummary` только у Elementary).
+3. Создай 1–3 файла **`…Lexicon…`** с секциями `LexiconSection` (ключевые фразы **этого** уровня).
+4. В **`issuesCatalog.ts`** добавь `...новыйCatalogEntries` в `ISSUES_CATALOG`.
+5. При необходимости расширь **`magazineTopics.ts`** новой рубрикой.
+6. **Ровно один** выпуск может иметь **`pinnedToCover: true`** (герой главной).
+
+## Gamification: серия чтения 365 дней
+
+- Логика LocalStorage: `src/lib/streakStorage.ts` (ключ `STREAK_STORAGE_KEY`, порог **48 часов** между засчитанными днями, не более **одного начисления в календарный день**, максимум **365**).
+- Провайдер: `src/streak/StreakContext.tsx`; подключён в `App.tsx`.
+- Прогресс на главной: `src/newspaper/StreakTracker.tsx`; сертификат при 365: `StreakCertificateModal.tsx`; подписи: `src/strings/streakUi.ts`.
+- Этапы 7 / 30 / 100 / 365 дней — `milestoneForStreak()` в `streakStorage.ts`.
+
+## Не смешивать
+
+- Elite-словари и идиоматика не подставлять в Elementary-словарь.
+- Тизеры главной (`cardTeaserRu` / `cardHookEn`) править только в **`catalogEntries`** темы — не размазывать по компонентам.
