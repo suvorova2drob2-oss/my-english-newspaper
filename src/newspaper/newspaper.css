@@ -13,6 +13,9 @@
   --np-serif-text: 'Source Serif 4', Georgia, serif;
   --np-ui: system-ui, 'Segoe UI', Roboto, sans-serif;
   --np-touch-min: 44px;
+  /** Ширина «газетной полосы» и обёртки главной; растут на широких экранах — см. медиа-запрос ниже. */
+  --np-article-w: 58rem;
+  --np-home-w: 64rem;
 
   min-height: 100svh;
   min-height: 100dvh;
@@ -127,7 +130,7 @@
 
 /* Полоска выбора «редакции» по уровню (Elementary / Intermediate / Elite) */
 .np-reading-strip {
-  max-width: 58rem;
+  max-width: var(--np-article-w);
   margin: 0 auto 1.35rem;
   padding: 0.55rem 0.65rem 0.6rem;
   border: 1px solid var(--np-rule-light);
@@ -216,7 +219,7 @@
 
 /* Кнопки смены уровня под статьёй */
 .np-level-jump {
-  max-width: 58rem;
+  max-width: var(--np-article-w);
   margin: 2rem auto 0;
   padding: 0;
 }
@@ -305,7 +308,7 @@
 }
 
 .np-article {
-  max-width: 58rem;
+  max-width: var(--np-article-w);
   margin-inline: auto;
 }
 
@@ -1079,7 +1082,7 @@
   gap: clamp(1.1rem, 3vw, 2rem);
   align-items: start;
   margin: 0 auto 1.75rem;
-  max-width: 58rem;
+  max-width: var(--np-article-w);
 }
 
 .np-cpe-p1-passage-pack {
@@ -1306,14 +1309,14 @@
 
 .np-cpe-p1-inline-warn {
   margin: 0.85rem auto 0;
-  max-width: 58rem;
+  max-width: var(--np-article-w);
 }
 
 .np-cpe-p1-results {
   margin-top: 1.35rem;
   padding-top: 1rem;
   border-top: 1px solid rgba(42, 37, 32, 0.12);
-  max-width: 58rem;
+  max-width: var(--np-article-w);
   margin-inline: auto;
 }
 
@@ -2608,12 +2611,9 @@
   padding-bottom: max(clamp(1.65rem, 4vw, 3rem), env(safe-area-inset-bottom, 0px));
 }
 
-.np-scope--home {
-  max-width: 64rem;
-  margin-inline: auto;
-}
-
 .np-home-fold {
+  max-width: var(--np-home-w);
+  margin-inline: auto;
   margin-bottom: 0;
 }
 
@@ -2985,6 +2985,8 @@
 }
 
 .np-home-main {
+  max-width: var(--np-home-w);
+  margin-inline: auto;
   padding-top: 0.22rem;
 }
 
@@ -3338,6 +3340,8 @@
 }
 
 .np-home-bottom {
+  max-width: var(--np-home-w);
+  margin-inline: auto;
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--np-rule-light);
@@ -3589,7 +3593,7 @@
 
 /* ——— Серия чтения (gamification), винтаж ч/б ——— */
 .np-streak {
-  max-width: 58rem;
+  max-width: var(--np-article-w);
   margin: 0 auto 1.25rem;
   padding: 0.55rem 0.75rem 0.65rem;
   color: #151311;
@@ -4006,5 +4010,13 @@
 
   .np-streak-meter {
     max-width: 100%;
+  }
+}
+
+/* ——— Ноутбуки и мониторы: газетная полоса и главная используют больше ширины экрана ——— */
+@media (min-width: 1024px) {
+  .np-scope {
+    --np-article-w: clamp(58rem, 74vw, 78rem);
+    --np-home-w: clamp(64rem, 78vw, 88rem);
   }
 }

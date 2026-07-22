@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { LexiconSection } from '../content/veniceKeyLexicon'
+import type { LexiconSection } from '../types/lexicon'
 import { QuickLexicon } from './QuickLexicon'
 
 type Props = {

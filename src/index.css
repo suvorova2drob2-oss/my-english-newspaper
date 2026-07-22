@@ -14,6 +14,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Ноутбуки и мониторы: чуть крупнее масштаб (rem-размеры считаются от html) */
+@media (min-width: 1200px) {
+  html {
+    font-size: 108%;
+  }
+}
+
 body {
   margin: 0;
   background: #1b1816;

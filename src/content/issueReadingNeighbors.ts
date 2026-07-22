@@ -4,7 +4,10 @@ import type { CatalogEntry } from './issuesCatalog'
 import { readingVariantSiblings } from './issuesCatalog'
 
 /** Соседние уровни одного материала — для ссылок «проще / сложнее». */
-export function readingNeighborSlugs(entry: CatalogEntry): {
+export function readingNeighborSlugs(
+  entry: CatalogEntry,
+  catalog?: CatalogEntry[],
+): {
   easier?: string
   harder?: string
   /** С Elite сразу на самый простой вариант (Elementary). */
@@ -12,7 +15,7 @@ export function readingNeighborSlugs(entry: CatalogEntry): {
   /** С Elementary сразу на Elite. */
   eliteSkip?: string
 } {
-  const sibs = readingVariantSiblings(entry)
+  const sibs = readingVariantSiblings(entry, catalog)
   if (sibs.length <= 1) return {}
 
   const byLevel = (id: ReadingLevelId) =>

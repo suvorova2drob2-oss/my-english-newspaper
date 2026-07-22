@@ -2,7 +2,7 @@
  * Быстрый словарь для выпуска Elementary (`veniceBiennaleElementary.ts`).
  */
 
-import type { LexiconSection } from './veniceKeyLexicon'
+import type { LexiconSection } from '../types/lexicon'
 
 export const veniceLexiconElementary: LexiconSection[] = [
   {

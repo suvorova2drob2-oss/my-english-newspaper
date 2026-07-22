@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 import type { CatalogEntry } from '../content/catalog/types'
-import { readingVariantSiblings } from '../content/issuesCatalog'
+import {
+  readingVariantSiblings,
+  useCatalogEntries,
+} from '../content/issuesCatalog'
 import { MAGAZINE_TOPICS } from '../content/magazineTopics'
 import { READING_LEVELS } from '../content/readingLevels'
 import { ReadingEditionStrip } from './ReadingEditionStrip'
@@ -28,7 +31,8 @@ export function HomeStoryCard({
 }: Props) {
   const topic = MAGAZINE_TOPICS.find((x) => x.id === primary.topicId)
   const levelBadges = READING_LEVELS[primary.levelId]
-  const siblings = readingVariantSiblings(primary)
+  const catalog = useCatalogEntries()
+  const siblings = readingVariantSiblings(primary, catalog)
   const showStrip = siblings.length > 1
 
   const foldCls = layout === 'heroFold' ? ' np-home-hero--fold' : ''

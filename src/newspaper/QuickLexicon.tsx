@@ -1,4 +1,4 @@
-import type { LexiconSection } from '../content/veniceKeyLexicon'
+import type { LexiconSection } from '../types/lexicon'
 
 type Props = {
   title: string
