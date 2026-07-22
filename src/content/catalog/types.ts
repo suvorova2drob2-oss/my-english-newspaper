@@ -4,7 +4,7 @@ import type { Issue } from '../../types/issue'
 import type { CpeExamPart5Bundle } from '../../types/cpeExamPart5'
 import type { CpeExamPart6Bundle } from '../../types/cpeExamPart6'
 import type { CpeExamPart7Bundle } from '../../types/cpeExamPart7'
-import type { LexiconSection } from '../veniceKeyLexicon'
+import type { LexiconSection } from '../../types/lexicon'
 
 /** Одна строка оглавления: URL, карточка на главной, ссылка на тело выпуска. */
 export type CatalogEntry = {
@@ -19,8 +19,6 @@ export type CatalogEntry = {
   cardTitle: string
   cardTeaserRu: string
   cardHookEn: string
-  /** Путь для подсказки в подвале выпуска; должен совпадать с реальным файлом `Issue`. */
-  contentSourcePath: string
   issue: Issue
   /** Быстрый словарь уровня; не задавайте — вкладку «Словарь» скрывает `NewspaperIssue`. */
   lexicon?: LexiconSection[]

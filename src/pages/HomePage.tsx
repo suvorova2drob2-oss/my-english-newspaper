@@ -1,9 +1,12 @@
+import type { MouseEvent } from 'react'
+import { Link } from 'react-router-dom'
 import {
   getCoverIssue,
   primaryCatalogEntry,
   topicListingGroups,
+  useCatalogEntries,
 } from '../content/issuesCatalog'
-import { MAGAZINE_TOPICS } from '../content/magazineTopics'
+import { MAGAZINE_TOPICS, type TopicId } from '../content/magazineTopics'
 import { HomeStoryCard } from '../newspaper/HomeStoryCard'
 import { StreakTracker } from '../newspaper/StreakTracker'
 import { uiRu } from '../strings/uiRu'
@@ -12,7 +15,20 @@ import { SkipToContent } from '../newspaper/SkipToContent'
 /** Главная «обложка»: рубрики, герой-статья, оглавление по темам. */
 export default function HomePage() {
   const ui = uiRu
-  const cover = getCoverIssue()
+  const catalog = useCatalogEntries()
+  const cover = getCoverIssue(catalog)
+
+  /**
+   * `HashRouter` использует `#` для маршрутов: обычный `href="#topic-x"` меняет
+   * `location.hash` и роутер пытается открыть несуществующий путь `/topic-x`
+   * (пустая страница) вместо прокрутки к разделу. Перехватываем клик и скроллим сами.
+   */
+  const handleRubricClick = (event: MouseEvent<HTMLAnchorElement>, topicId: TopicId) => {
+    event.preventDefault()
+    document
+      .getElementById(`topic-${topicId}`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
     <div className="np-scope np-scope--home">
@@ -70,7 +86,12 @@ export default function HomePage() {
 
         <nav className="np-home-rubrics np-home-rubrics--dense" aria-label="Рубрики журнала">
           {MAGAZINE_TOPICS.map((t) => (
-            <a key={t.id} className="np-home-rubric np-home-rubric--dense" href={`#topic-${t.id}`}>
+            <a
+              key={t.id}
+              className="np-home-rubric np-home-rubric--dense"
+              href={`#topic-${t.id}`}
+              onClick={(event) => handleRubricClick(event, t.id)}
+            >
               <span className="np-home-rubric-en" lang="en">
                 {t.labelEn}
               </span>
@@ -101,7 +122,7 @@ export default function HomePage() {
 
         <div className="np-home-topics">
           {MAGAZINE_TOPICS.map((topic) => {
-            const groups = topicListingGroups(topic.id)
+            const groups = topicListingGroups(topic.id, catalog)
             return (
               <section
                 key={topic.id}
@@ -157,9 +178,10 @@ export default function HomePage() {
       </main>
 
       <footer className="np-home-bottom">
-        <p lang="ru">
-          Новые выпуски добавляются в{' '}
-          <code className="np-code">src/content/issuesCatalog.ts</code>.
+        <p>
+          <Link to="/admin/login" className="np-breadcrumb-link">
+            Вход
+          </Link>
         </p>
       </footer>
     </div>

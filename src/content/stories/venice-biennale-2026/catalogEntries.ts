@@ -28,7 +28,6 @@ export const veniceBiennale2026CatalogEntries: CatalogEntry[] = [
       'Шумная неделя превью во дворце «шёпота и толпы»: вода как сцена, запах как аргумент, павильоны на грани сарказма и восторга. Текст уровня Elite (C1–C2) — глоссы по клику и словарь под этот уровень.',
     cardHookEn:
       'If Venice is a sentence, this year’s clause is scented, soaked, and impossible to skim.',
-    contentSourcePath: 'src/content/veniceBiennaleDemo.ts',
     issue: veniceBiennaleDemo,
     lexicon: veniceKeyLexicon,
     cpeExamPart5: veniceEliteCpeExamPart5,
@@ -45,7 +44,6 @@ export const veniceBiennale2026CatalogEntries: CatalogEntry[] = [
       'Та же тема, что в выпуске Elite, но проще: B1–B2. Быстрый словарь — лексика Intermediate, не «элитный» C1–C2.',
     cardHookEn:
       'Same Biennale story in clearer English — still sharp, just easier to read.',
-    contentSourcePath: 'src/content/veniceBiennaleIntermediate.ts',
     issue: veniceBiennaleIntermediate,
     lexicon: veniceLexiconIntermediate,
   },
@@ -59,7 +57,6 @@ export const veniceBiennale2026CatalogEntries: CatalogEntry[] = [
       'Четыре короткие части простым английским (Elementary). Быстрый словарь — слова этого уровня; ниже — развёрнутая русская сводка «Сводка из Венеции».',
     cardHookEn:
       'The gentlest pass at the same Venice story — then the recap in Russian.',
-    contentSourcePath: 'src/content/veniceBiennaleElementary.ts',
     issue: veniceBiennaleElementary,
     lexicon: veniceLexiconElementary,
   },

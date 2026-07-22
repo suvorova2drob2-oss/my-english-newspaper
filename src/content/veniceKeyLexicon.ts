@@ -1,18 +1,10 @@
+import type { LexiconSection } from '../types/lexicon'
+
 /**
  * Быстрый словарь для выпуска **Elite (C1–C2)** — `veniceBiennaleDemo.ts`.
  * Лексика intermediate / elementary — в `veniceLexiconIntermediate.ts`
  * и `veniceLexiconElementary.ts`.
  */
-
-export type LexiconEntry = {
-  en: string
-  ru: string
-}
-
-export type LexiconSection = {
-  title: string
-  items: LexiconEntry[]
-}
 
 export const veniceKeyLexicon: LexiconSection[] = [
   {

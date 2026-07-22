@@ -2,7 +2,7 @@
  * Лексика для выпуска **Intermediate** (`veniceBiennaleIntermediate.ts`) — без «элитной» журналистики elite-выпуска.
  */
 
-import type { LexiconSection } from './veniceKeyLexicon'
+import type { LexiconSection } from '../types/lexicon'
 
 export const veniceLexiconIntermediate: LexiconSection[] = [
   {

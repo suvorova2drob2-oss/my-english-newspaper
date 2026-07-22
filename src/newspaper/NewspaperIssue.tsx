@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { LexiconSection } from '../content/veniceKeyLexicon'
+import type { LexiconSection } from '../types/lexicon'
 import type { CpeExamPart5Bundle } from '../types/cpeExamPart5'
 import type { CpeExamPart6Bundle } from '../types/cpeExamPart6'
 import type { CpeExamPart7Bundle } from '../types/cpeExamPart7'
@@ -51,8 +51,6 @@ type Props = {
   cpeExamPart6?: CpeExamPart6Bundle
   /** Reading Part 7: секции A–E + 10 утверждений (multiple matching). */
   cpeExamPart7?: CpeExamPart7Bundle
-  /** Показать в подвале путь к файлу контента (удобно при нескольких выпусках). */
-  contentFileHint?: string
   /** Опциональный боковой словарь (секции с EN/RU). */
   sideLexicon?: LexiconSection[]
   /** Блок перед шапкой выпуска (например ссылка «На главную»). */
@@ -76,7 +74,6 @@ export function NewspaperIssue({
   cpeExamPart5,
   cpeExamPart6,
   cpeExamPart7,
-  contentFileHint,
   sideLexicon,
   prepend,
   readingEdition,
@@ -362,10 +359,7 @@ export function NewspaperIssue({
         />
       ) : null}
 
-      <IssueFooter
-        noteBeforePath={ui.footerNote}
-        contentFileHint={contentFileHint}
-      />
+      <IssueFooter note={ui.footerNote} />
 
       <TranslationDialog
         open={Boolean(active)}

@@ -9,10 +9,13 @@ export { MAGAZINE_TOPICS } from './magazineTopics'
 export { READING_LEVEL_ORDER, READING_LEVELS } from './readingLevels'
 export {
   ISSUES_CATALOG,
+  STATIC_ISSUES_CATALOG,
+  getAllCatalogEntries,
   getIssueBySlug,
   getCoverIssue,
   issuesInTopic,
   issuesInTopicListing,
+  useCatalogEntries,
   type CatalogEntry,
 } from './issuesCatalog'
 
