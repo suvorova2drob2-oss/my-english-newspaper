@@ -73,21 +73,29 @@ export function useAdminSession(): AdminSessionState {
   return useSyncExternalStore(subscribeAdminSession, getSessionSnapshot, getServerSessionSnapshot)
 }
 
-export async function loginAdmin(username: string, password: string): Promise<boolean> {
+export type LoginResult =
+  | { ok: true }
+  | { ok: false; reason: 'invalid_credentials' | 'network' }
+
+export async function loginAdmin(username: string, password: string): Promise<LoginResult> {
+  let res: Response
   try {
-    const res = await fetch('/api/admin/login', {
+    res = await fetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
     })
-    if (!res.ok) return false
-    const data = (await res.json()) as { authenticated: boolean; username?: string; loggedInAt?: string }
-    if (!data.authenticated || !data.username || !data.loggedInAt) return false
-    setSessionState({ status: 'authenticated', username: data.username, loggedInAt: data.loggedInAt })
-    return true
   } catch {
-    return false
+    // Бэкенд не поднят / недоступен — это не «неверный пароль», сообщаем отдельно.
+    return { ok: false, reason: 'network' }
   }
+  if (!res.ok) return { ok: false, reason: 'invalid_credentials' }
+  const data = (await res.json()) as { authenticated: boolean; username?: string; loggedInAt?: string }
+  if (!data.authenticated || !data.username || !data.loggedInAt) {
+    return { ok: false, reason: 'invalid_credentials' }
+  }
+  setSessionState({ status: 'authenticated', username: data.username, loggedInAt: data.loggedInAt })
+  return { ok: true }
 }
 
 export async function logoutAdmin(): Promise<void> {

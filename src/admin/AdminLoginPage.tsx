@@ -21,10 +21,14 @@ export default function AdminLoginPage() {
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setBusy(true)
-    const ok = await loginAdmin(username.trim(), password)
+    const result = await loginAdmin(username.trim(), password)
     setBusy(false)
-    if (!ok) {
-      setError('Неверный логин или пароль администратора.')
+    if (!result.ok) {
+      setError(
+        result.reason === 'network'
+          ? 'Сервер админки недоступен. Проверьте, запущен ли бэкенд (npm run server:dev), и попробуйте снова.'
+          : 'Неверный логин или пароль администратора.',
+      )
       return
     }
     setError('')
