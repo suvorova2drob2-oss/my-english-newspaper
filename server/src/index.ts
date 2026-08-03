@@ -23,6 +23,24 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true })
 })
 
+/**
+ * Без Nginx перед бэкендом: этот же процесс отдаёт и собранный фронтенд (npm run build → dist/),
+ * чтобы для сайта не нужен был отдельный порт/веб-сервер — только этот, PORT.
+ */
+const distPath = path.resolve(import.meta.dirname, '../../dist')
+if (existsSync(distPath)) {
+  app.use(express.static(distPath))
+  app.use((req, res) => {
+    if (req.path.startsWith('/api')) {
+      res.status(404).json({ error: 'not_found' })
+      return
+    }
+    res.sendFile(path.join(distPath, 'index.html'))
+  })
+} else {
+  console.warn(`[server] dist/ не найден (${distPath}) — выполните "npm run build", иначе сайт не откроется.`)
+}
+
 const port = Number(process.env.PORT ?? 4000)
 app.listen(port, () => {
   console.log(`[server] The Study Herald API слушает http://localhost:${port}`)
